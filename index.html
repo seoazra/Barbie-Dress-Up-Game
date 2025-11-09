@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Barbie Dress Up Game</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="barbie.css">
+</head>
+<body>
+    <div id="ana-container">
+        <!-- Sol Taraf: Bebek Seçme Alanı -->
+        <div id="bebek-secme-alani">
+            <h3>Choose a baby</h3>
+            <div class="bebek-secim-kutusu aktif" data-bebek="bebek.png">
+                <img src="bebek.png" alt="Bebek 1" class="bebek-secim-resim">
+            </div>
+            <div class="bebek-secim-kutusu" data-bebek="bebek2.png">
+                <img src="bebek2.png" alt="Bebek 2" class="bebek-secim-resim">
+            </div>
+            <div class="bebek-secim-kutusu" data-bebek="bebek3.png">
+                <img src="bebek3.png" alt="Bebek 3" class="bebek-secim-resim">
+            </div>
+        </div>
+
+        <!-- Orta: Giydirme Alanı -->
+        <div id="giydirme-alani">
+            <div id="cop-kovasi" title="Silinecek öğeleri buraya sürükleyin">🗑️</div>
+        </div>
+
+        <!-- Sağ Taraf: Playlist ve Poster -->
+        <div class="sag-taraf-container">
+            <div id="playlist-kutusu">
+                <h3>🎵 Playlist</h3>
+                <div class="sarki-listesi">
+                    <div class="sarki-item" data-sarki="sarki1.mp3">
+                        <span class="sarki-ikon">▶️</span>
+                        <span class="sarki-adi">Song 1</span>
+                    </div>
+                    <div class="sarki-item" data-sarki="sarki2.mp3">
+                        <span class="sarki-ikon">▶️</span>
+                        <span class="sarki-adi">Song 2</span>
+                    </div>
+                    <div class="sarki-item" data-sarki="sarki3.mp3">
+                        <span class="sarki-ikon">▶️</span>
+                        <span class="sarki-adi">Song 3</span>
+                    </div>
+                    <div class="sarki-item" data-sarki="sarki4.mp3">
+                        <span class="sarki-ikon">▶️</span>
+                        <span class="sarki-adi">Song 4</span>
+                    </div>
+                    <div class="sarki-item" data-sarki="sarki5.mp3">
+                        <span class="sarki-ikon">▶️</span>
+                        <span class="sarki-adi">Song 5</span>
+                    </div>
+                </div>
+                <audio id="muzik-player" controls style="display: none;"></audio>
+            </div>
+            <div class="poster-alani">
+                <img src="poster.png" alt="Poster" class="poster-resim">
+            </div>
+        </div>
+    </div>
+
+    <div id="aksesuar-listesi">
+        <!-- 6 Elbise -->
+        <div class="aksesuar-kutusu">
+            <img src="elbise1.png" alt="Elbise 1" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="elbise2.png" alt="Elbise 2" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="elbise3.png" alt="Elbise 3" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="elbise4.png" alt="Elbise 4" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="elbise5.png" alt="Elbise 5" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="elbise6.png" alt="Elbise 6" class="suruklenebilir">
+        </div>
+        
+        <!-- 6 Ayakkabı -->
+        <div class="aksesuar-kutusu">
+            <img src="ayakkabi1.png" alt="Ayakkabı 1" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="ayakkabi2.png" alt="Ayakkabı 2" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="ayakkabi3.png" alt="Ayakkabı 3" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="ayakkabi4.png" alt="Ayakkabı 4" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="ayakkabi5.png" alt="Ayakkabı 5" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="ayakkabi6.png" alt="Ayakkabı 6" class="suruklenebilir">
+        </div>
+        
+        <!-- 2 Kolye -->
+        <div class="aksesuar-kutusu">
+            <img src="kolye1.png" alt="Kolye 1" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="kolye2.png" alt="Kolye 2" class="suruklenebilir">
+        </div>
+        
+        <!-- 2 Küpe -->
+        <div class="aksesuar-kutusu">
+            <img src="kupe1.png" alt="Küpe 1" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="kupe2.png" alt="Küpe 2" class="suruklenebilir">
+        </div>
+        
+        <!-- 2 Çanta -->
+        <div class="aksesuar-kutusu">
+            <img src="canta1.png" alt="Çanta 1" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="canta2.png" alt="Çanta 2" class="suruklenebilir">
+        </div>
+        
+        <!-- 2 Gözlük -->
+        <div class="aksesuar-kutusu">
+            <img src="gozluk1.png" alt="Gözlük 1" class="suruklenebilir">
+        </div>
+        <div class="aksesuar-kutusu">
+            <img src="gozluk2.png" alt="Gözlük 2" class="suruklenebilir">
+        </div>
+        
+        </div>
+
+    <script src="barbie.js"></script>
+</body>
+</html>
+
