@@ -1,0 +1,294 @@
+body {
+    background-color: #ffc0cb; /* Pembe Arka Plan (Taslağınıza uygun) */
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Ana Container - Bebek Seçme ve Giydirme Alanını Yan Yana Koyar */
+#ana-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Bebek Seçme Alanı (Sol Taraf) */
+#bebek-secme-alani {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    min-width: 150px;
+}
+
+#bebek-secme-alani h3 {
+    margin: 0 0 10px 0;
+    text-align: center;
+    color: #ff1493;
+    font-size: 18px;
+}
+
+.bebek-secim-kutusu {
+    width: 120px;
+    height: 150px;
+    border: 3px solid #ccc;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.bebek-secim-kutusu:hover {
+    border-color: #ff1493;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.bebek-secim-kutusu.aktif {
+    border-color: #ff1493;
+    border-width: 4px;
+    box-shadow: 0 0 15px rgba(255, 20, 147, 0.5);
+    background-color: #ffe4e1;
+}
+
+.bebek-secim-resim {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* --- Giydirme Alanı (Bebek Alanı) --- */
+#giydirme-alani {
+    position: relative;
+    width: 800px; 
+    height: 600px;
+    margin-top: 50px;
+    background-color: #ffc0cb; /* Bebeğin arkası da pembe olsun */
+}
+
+#bebek {
+    /* Bebeğin konteyner içinde doğru görünmesi için */
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none; /* Önemli: Bebeğe tıklamayı engeller */
+    display: block;
+}
+
+/* --- Aksesuar Listesi (Alt Kısımdaki Kareler) --- */
+#aksesuar-listesi {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr); /* 9 sütunlu düzen */
+    gap: 15px;
+    width: 90%; 
+    margin: 20px auto;
+    max-width: 1200px;
+}
+
+.aksesuar-kutusu {
+    height: 80px; 
+    border: 3px solid #dda0dd; /* Toz pembe kenarlık */
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(221, 160, 221, 0.5); /* Toz pembe glow efekti */
+    background-color: rgba(221, 160, 221, 0.05); /* Hafif toz pembe arka plan */
+}
+
+.aksesuar-kutusu:hover {
+    transform: scale(1.15); /* Üzerine gelince büyüsün */
+    border-color: #ff00ff; /* Neon magenta */
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.8), 
+                0 0 30px rgba(255, 0, 255, 0.6),
+                0 0 40px rgba(255, 0, 255, 0.4); /* Çoklu neon glow */
+    background-color: rgba(255, 0, 255, 0.1);
+    z-index: 10;
+    position: relative;
+}
+
+.suruklenebilir {
+    /* Aksesuar listesindeki resimlerin boyutu */
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+/* --- Giydirilen Kıyafetler (Hareketli ve Boyutlandırılabilir) --- */
+
+.giydirilmis-konteyner {
+    position: absolute; /* Mutlak konumlandırma */
+    cursor: grab; /* Sürükleyebileceğini gösterme */
+    z-index: 10;
+    border: 1px dashed transparent; /* Tasarım için: Sınırı gizle */
+    height: auto; /* Yüksekliği içeriğe göre ayarla */
+}
+
+/* Üzerine gelindiğinde sınır çizgisi çıksın */
+.giydirilmis-konteyner:hover {
+    border: 1px dashed blue; 
+}
+
+.giydirilmis-resim {
+    width: 100%; 
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none; /* Resme değil, konteynere tıklanmalı */
+}
+
+/* Boyutlandırma Tutamacı */
+.resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 15px;
+    height: 15px;
+    background-color: darkblue;
+    cursor: nwse-resize; /* Köşeden büyütme imleci */
+    z-index: 11; /* Her şeyden üstte kalmalı */
+}
+
+/* Çöp Kovası */
+#cop-kovasi {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 60px;
+    height: 60px;
+    background-color: #ff69b4; /* Pembe */
+    border: 3px solid #ff1493; /* Koyu pembe */
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 200;
+    box-shadow: 0 4px 8px rgba(255, 20, 147, 0.4);
+    transition: all 0.3s ease;
+}
+
+#cop-kovasi:hover {
+    background-color: #ffb6c1; /* Açık pembe */
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(255, 20, 147, 0.6);
+}
+
+/* Çöp kovasına sürüklenen öğe için görsel geri bildirim */
+.cop-kovasi-ustunde {
+    opacity: 0.5;
+    transform: scale(0.9);
+}
+
+/* Sağ Taraf Container (Playlist ve Poster) */
+.sag-taraf-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Playlist Kutusu (Sağ Taraf) */
+#playlist-kutusu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    min-width: 200px;
+    max-height: 600px;
+}
+
+#playlist-kutusu h3 {
+    margin: 0;
+    text-align: center;
+    color: #ff1493;
+    font-size: 18px;
+}
+
+.sarki-listesi {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.poster-alani {
+    width: 100px;
+    height: 600px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 3px solid #dda0dd;
+    box-shadow: 0 0 10px rgba(221, 160, 221, 0.5);
+    background-color: #ffe4e1;
+}
+
+.poster-resim {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.sarki-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background-color: #ffe4e1;
+    border: 2px solid #dda0dd;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sarki-item:hover {
+    background-color: #ffc0cb;
+    border-color: #ff1493;
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(255, 20, 147, 0.3);
+}
+
+.sarki-item.oynatiliyor {
+    background-color: #ff69b4;
+    border-color: #ff1493;
+    border-width: 3px;
+    box-shadow: 0 0 15px rgba(255, 20, 147, 0.5);
+}
+
+.sarki-item.oynatiliyor .sarki-ikon {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.sarki-ikon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.sarki-adi {
+    flex: 1;
+    color: #333;
+    font-weight: 500;
+}
+
+.sarki-item.oynatiliyor .sarki-adi {
+    color: #fff;
+    font-weight: 600;
+}
