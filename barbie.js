@@ -105,34 +105,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // --- 2. Sürükleme ve Boyutlandırma Başlangıcı (mousedown) ---
+    // --- 2. Sürükleme ve Boyutlandırma Başlangıcı (mousedown / touchstart) ---
 
-    giydirmeAlani.addEventListener('mousedown', (e) => {
-        // Metin seçilmesini engelle
-        e.preventDefault(); 
-        
+    function baslangicIsleyici(clientX, clientY, hedef) {
         // 1. Boyutlandırma Tutamacına mı Tıklandı?
-        if (e.target.classList.contains('resize-handle')) {
+        if (hedef.classList && hedef.classList.contains('resize-handle')) {
             boyutlandirmaYapiliyor = true;
-            aktifOge = e.target.parentElement; // Tutamacın ebeveyni (konteyner)
-            return; 
+            aktifOge = hedef.parentElement; // Tutamacın ebeveyni (konteyner)
+            return;
         }
 
         // 2. Kıyafet Konteynerine mi Tıklandı? (Sürükleme)
-        if (e.target.classList.contains('giydirilmis-konteyner')) {
-            aktifOge = e.target;
+        if (hedef.classList && hedef.classList.contains('giydirilmis-konteyner')) {
+            aktifOge = hedef;
             aktifOge.style.cursor = 'grabbing';
             aktifOge.style.zIndex = 100; // En üste getir
 
             // Ofset hesaplaması (Sürükleme için)
-            ofsetX = e.clientX - aktifOge.getBoundingClientRect().left;
-            ofsetY = e.clientY - aktifOge.getBoundingClientRect().top;
+            ofsetX = clientX - aktifOge.getBoundingClientRect().left;
+            ofsetY = clientY - aktifOge.getBoundingClientRect().top;
         }
+    }
+
+    giydirmeAlani.addEventListener('mousedown', (e) => {
+        // Metin seçilmesini engelle
+        e.preventDefault(); 
+        baslangicIsleyici(e.clientX, e.clientY, e.target);
     });
 
-    // --- 3. Hareket Etme (mousemove) ---
+    giydirmeAlani.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length === 0) return;
+        const t = e.touches[0];
+        // Sayfanın kaymasını engelle
+        e.preventDefault();
+        baslangicIsleyici(t.clientX, t.clientY, e.target);
+    }, { passive: false });
 
-    document.addEventListener('mousemove', (e) => {
+    // --- 3. Hareket Etme (mousemove / touchmove) ---
+
+    function hareketIsleyici(clientX, clientY) {
         if (!aktifOge) return; 
 
         if (boyutlandirmaYapiliyor) {
@@ -140,8 +151,8 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Farenin konumuna göre yeni genişlik ve yüksekliği hesapla
             // Boyutlandırma, konteynerin sol üst köşesinden başlar.
-            const yeniGenislik = e.clientX - aktifOge.getBoundingClientRect().left;
-            const yeniYukseklik = e.clientY - aktifOge.getBoundingClientRect().top;
+            const yeniGenislik = clientX - aktifOge.getBoundingClientRect().left;
+            const yeniYukseklik = clientY - aktifOge.getBoundingClientRect().top;
             
             // Minimum boyut kontrolü
             if (yeniGenislik > 50) {
@@ -156,16 +167,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         } else {
             // Sürükleme Mantığı
-            const yeniLeft = e.clientX - giydirmeAlani.getBoundingClientRect().left - ofsetX;
-            const yeniTop = e.clientY - giydirmeAlani.getBoundingClientRect().top - ofsetY;
+            const yeniLeft = clientX - giydirmeAlani.getBoundingClientRect().left - ofsetX;
+            const yeniTop = clientY - giydirmeAlani.getBoundingClientRect().top - ofsetY;
 
             aktifOge.style.left = `${yeniLeft}px`;
             aktifOge.style.top = `${yeniTop}px`;
             
             // Çöp kovasının üzerinde mi kontrol et
             const copKovasiRect = copKovasi.getBoundingClientRect();
-            const mouseX = e.clientX;
-            const mouseY = e.clientY;
+            const mouseX = clientX;
+            const mouseY = clientY;
             
             const ustundeMi = mouseX >= copKovasiRect.left && 
                              mouseX <= copKovasiRect.right &&
@@ -182,11 +193,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 copKovasi.style.backgroundColor = '#ff69b4'; /* Pembe */
             }
         }
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        hareketIsleyici(e.clientX, e.clientY);
     });
 
-    // --- 4. Bırakma (mouseup) ---
+    document.addEventListener('touchmove', (e) => {
+        if (!e.touches || e.touches.length === 0) return;
+        const t = e.touches[0];
+        // Kaydırmayı engelle
+        e.preventDefault();
+        hareketIsleyici(t.clientX, t.clientY);
+    }, { passive: false });
 
-    document.addEventListener('mouseup', (e) => {
+    // --- 4. Bırakma (mouseup / touchend) ---
+
+    function birakmaIsleyici() {
         if (aktifOge) {
             // Çöp kovasının üzerinde bırakıldı mı kontrol et
             if (copKovasiUstunde) {
@@ -210,7 +233,13 @@ document.addEventListener('DOMContentLoaded', () => {
             copKovasiUstunde = false;
             copKovasi.style.backgroundColor = '#ff69b4'; /* Pembe */
         }
-    });
+    }
+
+    document.addEventListener('mouseup', birakmaIsleyici);
+    document.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        birakmaIsleyici();
+    }, { passive: false });
 
     // --- 5. Playlist Fonksiyonları ---
     
