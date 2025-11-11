@@ -152,11 +152,78 @@ body {
     position: absolute;
     bottom: 0;
     right: 0;
-    width: 15px;
-    height: 15px;
+    width: 18px;
+    height: 18px;
     background-color: darkblue;
     cursor: nwse-resize; /* Köşeden büyütme imleci */
     z-index: 11; /* Her şeyden üstte kalmalı */
+}
+
+/* Mobil uyum ve daha iyi küçük ekran deneyimi */
+@media (max-width: 1024px) {
+    #ana-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+    }
+    #giydirme-alani {
+        width: 95vw;
+        height: 60vh;
+        margin-top: 10px;
+    }
+    .sag-taraf-container {
+        width: 95vw;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    #playlist-kutusu {
+        width: 58%;
+        max-height: none;
+    }
+    .poster-alani {
+        width: 38%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+    }
+    #aksesuar-listesi {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        width: 95%;
+    }
+    .aksesuar-kutusu {
+        height: 70px;
+    }
+    .resize-handle {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    #bebek-secme-alani {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 10px;
+        min-width: unset;
+    }
+    .bebek-secim-kutusu {
+        width: 90px;
+        height: 120px;
+        flex: 0 0 auto;
+    }
+    #giydirme-alani {
+        height: 55vh;
+    }
+    #playlist-kutusu h3 {
+        font-size: 16px;
+    }
+    .sarki-item {
+        padding: 10px;
+    }
+    #aksesuar-listesi {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 /* Çöp Kovası */
